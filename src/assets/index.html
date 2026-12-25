@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>知序 · 社群运营控制台</title><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/ops.css"></head>
+<body>
+<header class="top">
+ <div class="brand"><img src="/mark.svg" alt="" width="35" height="35">知序</div>
+ <button id="assist" type="button">运营助手</button>
+ <nav aria-label="来源"><button id="toFs" disabled>飞书 <b id="fsStatus"></b></button><button id="toWindow" disabled>窗口捕捉 <b id="shareStatus"></b></button></nav>
+ <button id="switch" title="切换或接入其他组织" disabled>检查接入</button>
+ <div class="grow"></div><span class="summary" id="summary"></span><button id="setup" class="link" disabled>接入向导</button>
+ <button id="stopWindows" hidden>停止共享</button><button id="refresh" hidden>检查同步</button><button id="bulk" class="primary" hidden>批量操作</button>
+</header>
+<section id="boot"><div class="startbox"><div class="hero"><img src="/mark.svg" alt="" width="36" height="36"></div><h1>启动知序</h1>
+<progress id="progress" max="100" value="0"></progress><p id="bootText">0%　正在准备本机目录</p></div></section>
+<section id="welcome" hidden>
+ <div class="startbox">
+  <div class="hero"><img src="/mark.svg" alt="" width="36" height="36"></div>
+  <h1 id="headline">正在检查飞书连接</h1>
+  <div class="steps"><span>1　选择组织</span><i></i><span>2　个人授权</span><i></i><span>3　选择群聊</span></div>
+  <p id="lead"></p><div id="explain"></div>
+  <div id="warn" hidden></div>
+  <button id="start" class="primary" disabled>检查中…</button>
+  <div id="startnote">群消息保存在此 Windows 用户的本机目录</div>
+ </div>
+</section>
+<main id="work" hidden>
+ <aside>
+  <div class="controls">
+   <div class="input"><input id="query" type="search" placeholder="搜索群名称" aria-label="搜索群名称"></div>
+   <div class="tabs"><button id="every" class="selected">全部群聊</button><button id="mine">正在同步</button></div>
+   <div class="batchline" id="pickline" hidden><button class="link" id="choose">全选当前列表</button><button class="link" id="clear">清空</button></div>
+  </div>
+  <div class="contacts" id="people"></div>
+  <div id="pickFoot" hidden><button id="watchPick">开启同步</button><button class="primary" id="sendPick">导出所选</button></div>
+  <div class="foot"><div class="flex"><span id="ind"></span><strong id="state"></strong><button class="link" id="change">找不到群？</button></div><div id="age"></div></div>
+ </aside>
+ <section class="content">
+  <div id="notice" hidden></div><div id="empty" hidden></div>
+  <div id="active" hidden>
+   <div class="head">
+    <div class="title"><h1 id="title"></h1><p id="meta"></p></div>
+    <button id="watch">开启同步</button><button id="single">导出当前群</button>
+   </div>
+   <div id="inchat"><div class="input"><input id="term" type="search" placeholder="搜索本群消息或发言人" aria-label="搜索本群消息或发言人"></div>
+    <select id="category" aria-label="筛选消息类型"><option value="">全部消息</option><option value="file">文件</option><option value="image">图片</option><option value="conversation">隐藏群提示</option><option value="system">仅群提示</option></select>
+    <span id="found"></span></div>
+   <div id="feed"></div>
+   <div id="caption"><span id="hint"></span><span class="grow"></span><span id="limit"></span></div>
+  </div>
+ </section>
+</main>
+<dialog id="modal">
+ <form method="dialog" class="modalTop"><h2 id="modalTitle"></h2><button class="square" aria-label="关闭">×</button></form>
+ <div id="modalBody"></div><div id="modalFoot"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<dialog id="ops" aria-label="运营助手"></dialog>
+<script src="/window.js"></script><script src="/app.js"></script><script src="/ops.js"></script></body></html>

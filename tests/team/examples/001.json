@@ -1,0 +1,5 @@
+[
+  {"id":"class-001","type":"message","group":"阅读一班","sender":"u1","task":"D1","time":"2026-06-01T16:01:00+08:00","text":"打卡：心得是把阅读和日常生活联系起来。请问今晚几点截止？","read":true},
+  {"id":"class-002","type":"message","group":"阅读一班","sender":"u2","task":"D1","time":"2026-06-01T16:02:00+08:00","text":"打卡","read":true,"attachments":[{"name":"阅读心得.docx","type":"文档","read":false}]},
+  {"id":"class-003","type":"message","group":"阅读一班","sender":"u3","task":"D1","time":"2026-06-01T16:03:00+08:00","text":"请假：出差","read":true}
+]

@@ -1,0 +1,35 @@
+#aiCenter{background:#eff4fc;color:#344660;border-color:#dfe6ef;gap:6px}
+#aiCenter:hover{color:var(--accent);border-color:#428c85}
+#aiSettings{width:min(965px,95vw);max-height:94vh;overflow:auto;background:#f5f7fb;padding:0}
+#aiSettings .aiTop,#aiSettings .aiHeading,#aiSettings .aiActions,#aiSettings .aiPair{display:flex;align-items:center;gap:10px}
+#aiSettings .aiTop{padding:13px 25px;border-bottom:1px solid var(--border);background:#ffffff}
+#aiScope{color:var(--sub);font-size:13px}
+#aiClose{margin-left:auto}
+#aiSettings .aiBody{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:30px;padding:24px 28px 0}
+#aiSettings h3{margin:0;color:var(--text);font-size:17px}
+#aiSettings .aiHeading h3{font-size:20px}
+#aiSettings h3:before{content:'';display:inline-block;vertical-align:-2px;border-radius:3px;width:4px;height:17px;background:var(--accent);margin-right:10px}
+#aiBadge{font-size:12px;color:#385eca;background:#e7efff;border:1px solid #bdd0ef;padding:2px 10px;border-radius:20px}
+#aiSettings p{font-size:13px;line-height:1.65;color:#62748d;margin:6px 0 0}
+#aiSettings fieldset{margin:0;padding:0;border:0;min-width:0}
+#aiSettings label{display:block;color:#1c2b43;font-weight:600;margin:16px 0 7px}
+#aiSettings label small{font-weight:400;color:var(--sub);margin-left:6px}
+#aiSettings input,#aiSettings select{width:100%;min-width:0;padding:9px 12px;border:1px solid #dfe6ef;border-radius:8px;background:#ffffff;color:#1c2b43}
+#aiSettings input::placeholder{color:#62748d}
+#aiSettings #aiChoices{margin-top:8px}
+#aiSettings #aiList{color:var(--accent);background:#e7efff;border:1px solid #bdd0ef;padding:9px 18px}
+#aiSettings aside{background:#ffffff;border:1px solid #dfe6ef;padding:20px 18px;border-radius:13px}
+#aiSettings aside strong{display:block;font-size:14px;color:#1c2b43;margin:18px 0 4px}
+#aiSettings .aiTarget{padding-top:15px;margin-top:19px;border-top:1px solid #dfe6ef;color:var(--sub);font-size:12px}
+#aiHost{display:block;overflow-wrap:anywhere;font-size:13px;margin-top:5px;color:var(--accent)}
+#aiFeedback{min-height:44px;padding:11px 28px;color:#385eca;font-size:14px;overflow-wrap:anywhere}
+#aiFeedback.bad{color:#995217}
+#aiSettings .aiActions{padding:16px 28px;border-top:1px solid var(--border);background:#ffffff;flex-wrap:wrap}
+#aiSettings .aiActions span{flex:1}
+#aiClear{border-color:transparent;background:none;color:#995217;padding:8px 5px}
+#aiReload{border-color:transparent;background:none;color:#62748d}
+#aiSettings .aiActions button:not(#aiClear,#aiReload){min-width:113px}
+@media(max-width:1500px){.top #summary{display:none}}
+@media(max-width:1190px){.top{gap:5px;padding:0 10px}.top button:not(.link),.top #toFs,.top #toWindow,.top #toWx{font-size:13px;min-width:auto;padding:6px 8px}.top #switch{max-width:125px}.top .brand{margin-right:0}.top #aiCenter svg{display:none}}
+@media(max-width:970px){.top{flex-wrap:wrap;align-content:center;height:88px}.top button:not(.link){font-size:12px;padding:5px 6px}}
+@media(max-width:750px){#aiSettings .aiBody{grid-template-columns:minmax(0,1fr);gap:14px;padding:15px}#aiSettings .aiTop,#aiSettings .aiActions{padding:10px 15px}#aiSettings aside{padding:14px}#aiFeedback{padding:10px 15px}#aiSettings .aiActions{gap:5px}}

@@ -1,0 +1,78 @@
+知序 23 采用组员 Collector.zip 内 Collector/app（V3.4）的本地 PP-OCRv5 mobile 检测和识别模型，来源为 rapidocr/models。以已随知序分发的 RapidOCR 工具和 ONNX Runtime 运行，见 src/collector/ocr_v5.py。PaddleOCR / PaddlePaddle Authors，Apache License 2.0 见组件许可.txt。保留群名核对和逐帧复核，改为启动识别失败才尝试校准，未集成切群、发送、下载模型或聊天数据库读取。
+检测模型 SHA256 4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae
+识别模型 SHA256 5825fc7ebf84ae7a412be049820b4d86d77620f204a041697b0494669b1742c5
+
+原有说明
+知序 17 使用组员提供的 Collector.zip 视觉采集、消息事件及历史补读源码的只读改编版。使用知序已有本机 OCR 运行时。未引入原包运行数据和发送指令。适配入口为 src/collector/runner.py。
+
+# Adapted from https://github.com/Hongweo/wechat-chat-extractor/blob/7c2cf651803359c8ce558f8fe9bc22ea6495d14d/wxextract/imaging.py
+# MIT License
+# 
+# Copyright (c) 2026 张鸿伟 (Hongweo)
+# 
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+# 
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+# 
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+"""图像处理：相邻截图的重叠检测与长图拼接。
+
+思路：
+- 滚动截图时相邻两帧存在大片重叠。对灰度图做块平均降采样后，
+  枚举「下一帧相对上一帧下移了多少行」，找到让重叠区差异最小的位移。
+- 先粗后细：先在 1/4 分辨率上找候选，再在原分辨率附近细化到 1px。
+- 优先选择「能对上的最小位移」（即最大重叠），避免在纯色区域误判。
+"""
+
+
+MIT License
+
+Copyright (c) 2026 wens6515
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+上游源码 https://github.com/wens6515/weixin-wechat-wxauto-ocr-xiaoli/tree/v3.5.5
+
+输入文件 SHA-256
+{
+  "wx_backend/models.py": "73ff8bc7294a0a4c41ba776d891b3b986d3e3673ae4d313d51e53b47f3350b55",
+  "wx_backend/visual_badge.py": "3ffea7ff2fb3b7bf0c8cf1eae7c1ac635001036ca51df02fbdc14bb810e3ae66",
+  "wx_backend/visual_regions.py": "b925cd2fc3f3249a3861410be89f89ab8e677cccb7029b661c0a2234ec883854",
+  "wx_backend/visual_scale.py": "b6d1ee08bb73f19d9ccee8d2d7e7e71d92ab409bf5da106af4436e02d479b314",
+  "wx_backend/visual_vision.py": "3662a63e470e305c07600699f41ffcbb9f3743f459380f3de9886c14408053ea",
+  "wx_backend/visual_win32.py": "fbc9224af62d28fd1baeba970e30dd3b4db58ee8e4a0a9159175a63f48066304",
+  "wx_backend/LICENSE": "06fa96cdd02ef453bf28371beefdf868836c2a8d17cb1c88cc70a948809dd544",
+  "motion.py": "40eeb91d3e4c0dc3ddc3fa06eb2c4a6e744e9aa9621ecfcd6f4c567e3bb5ec62",
+  "groups.py": "39005b1606e1cc0260dd9db33fcafbd67dcff72905e37f6e9d28664fe1ec37a3",
+  "core.py": "11a0ad87c40cd91fc3547266fac63157d8d719d829e10cb412c681ebba3c80fd",
+  "history.py": "5194f7b92f7ecaf57d42141ffb39b78a9c2895a47e685fdb501d364e45d87516",
+  "wx_backend/visual_backend.py": "24b05e28b4188f4e62625beaf50f1ab43af64d83dabe100e7e9ace4abfdc63d7"
+}

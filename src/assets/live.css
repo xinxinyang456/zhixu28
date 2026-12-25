@@ -1,0 +1,79 @@
+#toWindow{display:none!important}#liveLaunch{font-weight:700;color:#61eed3;background:#16353a;border:1px solid #245853;padding:8px 12px}
+#liveRoom{
+ --accent:#4779ed;--border:#e4eaf1;--text:#1b2736;--sub:#65758a;--soft:#f5f7fa;--green:#178464;
+ color-scheme:light;background:var(--soft);color:var(--text);padding:0;margin:0;border-radius:0;border:0;max-width:none;max-height:none;width:100vw;height:100dvh;overflow:hidden;
+ font:14px/1.55 "Segoe UI","Microsoft YaHei UI",sans-serif
+}
+#liveRoom[open]{display:grid;grid-template-columns:238px minmax(0,1fr);grid-template-rows:100%}
+#liveRoom button{padding:7px 13px;font-size:14px;height:auto;min-height:34px;color:#334763;background:white;border:1px solid var(--border);font-weight:500;border-radius:8px}
+#liveRoom button:hover:not(:disabled){background:#edf3ff;color:#3568d5;border-color:#c4d5fc}
+#liveRoom button.primary{background:var(--accent);color:white;border-color:transparent}
+#liveRoom button.primary:hover:not(:disabled){background:#3466d8;color:white}
+#liveRoom button.link{background:transparent;color:#3969ce;border:none;align-self:start;padding:4px 7px}
+#liveRoom button.lvactive{background:#e8f0ff;color:#305fc1;border-color:#c3d6fb}
+#liveRoom .lvside{display:flex;flex-direction:column;gap:16px;background:#172333;color:white;overflow:auto;padding:24px 16px 12px}
+#liveRoom .lvbrand{display:flex;align-items:center;gap:10px;padding:0 6px}
+#liveRoom .lvbrand strong{font-size:17px;font-weight:650;white-space:nowrap}
+#liveRoom .lvlogo{display:grid;place-items:center;border-radius:11px;width:38px;height:38px;background:#4779ed;font-size:21px;font-weight:650}
+#liveRoom .lvbrand small{font-size:9px;letter-spacing:1px;display:block;color:#a5b6cc}
+#liveRoom .lvnav{display:grid;gap:4px}
+#liveRoom .lvnav small{color:#90a1b9;margin:10px 12px 4px;font-size:12px;letter-spacing:1px}
+#liveRoom .lvnav button{justify-content:start;gap:13px;padding:10px 14px;color:#c6d1e1;background:transparent;border:0}
+#liveRoom .lvnav button:hover:not(:disabled){background:#263953;color:white}
+#liveRoom .lvnav button.lvactive{background:#4779ed;color:white;font-weight:600}
+#liveRoom .lvnav svg{stroke:currentColor;fill:none;width:18px;height:18px;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+#liveRoom .lvaccount{display:grid;gap:2px;padding:12px 10px 4px;border-top:1px solid #304159;margin-top:auto;overflow-wrap:anywhere}
+#liveRoom .lvaccount small{color:#adbbcf}
+#liveRoom .lvmain{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
+#liveRoom .lvcrumb{display:flex;align-items:center;gap:13px;min-height:65px;background:white;border-bottom:1px solid var(--border);padding:0 30px}
+#liveRoom .lvcrumb>span:first-child{color:var(--sub)}
+#liveRoom .lvhead{padding:21px 30px 13px}
+#liveRoom .lveyebrow{font-size:10px;color:#4775d3;font-weight:700;letter-spacing:1.6px}
+#liveRoom h1{font-size:26px;font-weight:700}
+#liveRoom .lvrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#liveRoom .lvtag{font-size:12px;color:#117659;background:#e5f6f0;border-radius:6px;padding:4px 9px}
+#liveRoom .lvinfo{font-size:13px;color:var(--sub);display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-top:7px;justify-content:space-between}
+#liveRoom .lvwarning:not(:empty){padding:8px 12px;color:#905512;background:#fff4de;border-radius:8px;margin-top:8px}
+#liveRoom .lvcontent{min-height:0;flex:1;overflow:auto;padding:4px 30px 26px;scroll-padding:16px}
+#liveRoom .lvgrid,#liveRoom .lvdash{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#liveRoom .lvdash{grid-template-columns:1.55fr 1fr}
+#liveRoom .lvbody{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+#liveRoom .lvcard,#liveRoom .lvstat,#liveRoom button.lvmetric{min-width:0;display:flex;flex-direction:column;gap:11px;border-radius:14px;background:white;border:1px solid #e9edf2;padding:18px 21px;box-shadow:0 6px 22px #20334a06}
+#liveRoom h3{margin:0;font-size:16px;font-weight:650;overflow-wrap:anywhere}
+#liveRoom input:not([type=checkbox]),#liveRoom select,#liveRoom textarea{color:var(--text);border-radius:8px;border:1px solid #dce3ec;background:white;min-width:0;max-width:100%;padding:8px 10px;font:inherit}
+#liveRoom input::placeholder,#liveRoom textarea::placeholder{color:#8794a5}
+#liveRoom #lvGroup{width:100%;color:white;background:#25354a;border-color:#364960;padding:10px;font-size:13px;color-scheme:dark}
+#liveRoom input[readonly]{color:var(--sub);background:var(--soft)}
+#liveRoom .lvfield{flex:1;display:grid;align-content:start;gap:6px;font-size:13px;font-weight:500;color:#37495f;min-width:120px}
+#liveRoom textarea{resize:vertical;line-height:1.55;min-height:75px}
+#liveRoom input[type=search]{flex:1}
+#liveRoom input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px;flex:none}
+#liveRoom .lvcheck{display:flex;align-items:center;gap:6px;font-size:14px}
+#liveRoom .lvmuted{font-size:13px;color:var(--sub);line-height:1.55;margin:0;overflow-wrap:anywhere}
+#liveRoom .lvtext{font-size:15px;white-space:pre-wrap;line-height:1.65;overflow-wrap:anywhere}
+#liveRoom .lvquote{background:#eff5ff;border-left:3px solid var(--accent);padding:11px 14px;border-radius:4px;font-size:14px}
+#liveRoom .lvsave{display:flex;justify-content:flex-end;position:sticky;bottom:-26px;padding:12px 0;background:#f5f7faf5}
+#liveRoom .lvstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+#liveRoom .lvstat,#liveRoom button.lvmetric{text-align:left;align-items:flex-start;white-space:normal;gap:5px;overflow-wrap:anywhere}
+#liveRoom .lvstat{padding:10px 14px;background:#f7f9fd}
+#liveRoom .lvstat b,#liveRoom button.lvmetric b{font-size:29px;font-weight:700;color:#315dc4;line-height:1.3}
+#liveRoom button.lvmetric:nth-child(2) b{color:#168866}
+#liveRoom button.lvmetric:nth-child(3) b{color:#b27316}
+#liveRoom button.lvmetric:nth-child(4) b{color:#7856c1}
+#liveRoom .lvempty{margin:7vh auto;text-align:center}
+#liveRoom .lvchart{display:flex;gap:10px;justify-content:space-around;flex:1;align-items:end}
+#liveRoom .lvcol{display:grid;justify-items:center;gap:5px;font-size:12px;color:#376ec6}
+#liveRoom .lvbar{width:22px;height:120px;background:#f1f5fc;border-radius:6px;overflow:hidden}
+#liveRoom meter{width:120px;height:36px;transform-origin:0 0;transform:translate(-7px,120px) rotate(-90deg);display:block}
+#liveRoom meter::-webkit-meter-bar{background:#f1f5fc;border:none;border-radius:0}
+#liveRoom meter::-webkit-meter-optimum-value{background:#6995fa}
+#liveRoom progress{width:100%;height:7px;appearance:none;margin:0}
+#liveRoom progress::-webkit-progress-bar{background:#edf2f8;border-radius:8px}
+#liveRoom progress::-webkit-progress-value{background:#32ad87;border-radius:8px}
+#liveRoom .lvtrow{display:grid;grid-template-columns:1fr 1fr 2fr 78px;align-items:center;border-bottom:1px solid var(--border);padding:7px 10px;overflow-wrap:anywhere;gap:8px}
+#liveRoom .lvth{background:var(--soft);color:var(--sub);font-size:13px;padding:10px}
+#liveRoom :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:1100px){#liveRoom[open]{grid-template-columns:209px minmax(0,1fr)}#liveRoom .lvside{padding:18px 10px}#liveRoom .lvcrumb,#liveRoom .lvhead,#liveRoom .lvcontent{padding-inline:18px}#liveRoom .lvgrid,#liveRoom .lvdash{grid-template-columns:1fr}#liveRoom .lvcrumb{gap:7px}#liveRoom .lvstats{gap:9px}#liveRoom button.lvmetric{padding:13px}}
+@media(max-width:890px){#liveRoom .lvstats{grid-template-columns:1fr 1fr}#liveRoom .lvcrumb>span:first-child,#liveRoom .lvcrumb>strong{display:none}#liveRoom button{font-size:13px;padding:5px 8px}}
+@media(max-width:730px){#liveRoom[open]{display:flex;flex-direction:column;overflow:auto}#liveRoom .lvside{flex-shrink:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}#liveRoom .lvnav{display:flex;overflow:auto;grid-column:1/-1}#liveRoom .lvnav small,#liveRoom .lvaccount,#liveRoom .lvbrand small,#liveRoom .lvnav svg{display:none}#liveRoom .lvmain{flex-shrink:0;overflow:visible}#liveRoom .lvcontent{overflow:visible}#liveRoom .lvcrumb{flex-wrap:wrap;min-height:55px}#liveRoom .lvcrumb .lvtag{display:none}#liveRoom .lvcrumb .grow{display:none}#liveRoom .lvhead{padding-top:10px}#liveRoom .lvcol p{font-size:10px}#liveRoom .lvchart{gap:2px}#liveRoom .lvcard{padding:14px}#liveRoom .lvsave{bottom:0}}
+
